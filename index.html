@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Old Testament Master Survey — Interactive Course Explorer</title>
+  <meta name="theme-color" content="#162d4c" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  <meta name="apple-mobile-web-app-title" content="OT Master" />
+  <link rel="manifest" href="manifest.json" />
+  <link rel="icon" type="image/png" href="app/assets/favicon.png" />
+  <link rel="apple-touch-icon" href="app/assets/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@500;700;800&family=Cinzel:wght@600;800&family=Merriweather:wght@700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="app/styles.css" />
+</head>
+<body>
+  <!-- TOP NAVIGATION BAR -->
+  <header class="topbar">
+    <div class="topbar-brand">
+      <img class="brand-emblem-img" src="app/assets/icon-192.png" alt="Old Testament Master Survey Icon" />
+      <div>
+        <h1 id="appTitle">Old Testament Master Survey</h1>
+        <p class="subtitle" id="appSubtitle">Interactive Chart &amp; Course Explorer (OT 1–5 + Master Timeline)</p>
+      </div>
+    </div>
+
+    <nav class="main-nav" aria-label="Main sections">
+      <button class="nav-btn active" data-view="chart" id="nav-chart">Master Chart</button>
+      <button class="nav-btn" data-view="foundations" id="nav-foundations">Foundations &amp; Covenants</button>
+      <button class="nav-btn" data-view="empires" id="nav-empires">Empires Succession</button>
+      <button class="nav-btn" data-view="directory" id="nav-directory">Kings, Judges &amp; Prophets</button>
+      <button class="nav-btn" data-view="gallery" id="nav-gallery">Maps &amp; Visuals</button>
+      <button class="nav-btn" data-view="media" id="nav-media">Media</button>
+      <button class="nav-btn" data-view="study" id="nav-study">Study &amp; Quiz</button>
+      <button class="nav-btn" data-view="katamaros" id="nav-katamaros">Katamaros</button>
+    </nav>
+
+    <div class="topbar-right">
+      <button class="lang-toggle-btn" id="darkModeToggle" title="Toggle Dark / Light Mode">🌙</button>
+      <button class="lang-toggle-btn" id="langToggle" title="Switch English / Arabic">🌐 عربي</button>
+      <div class="search-wrap">
+        <input type="search" id="globalSearch" placeholder="Search king, book, prophet, event..." autocomplete="off" />
+        <div id="searchResults" class="search-dropdown hidden"></div>
+      </div>
+    </div>
+  </header>
+
+  <!-- VIEW 1: INTERACTIVE MASTER CHART (Modeled on Master.bmp) -->
+  <main id="view-chart" class="view active">
+    <div class="chart-toolbar">
+      <div class="era-jumps">
+        <span class="toolbar-label" id="lblJumpEra">Focus Era:</span>
+        <button class="era-pill active" data-era-focus="all" id="pill-all">All Eras</button>
+        <button class="era-pill" data-era-focus="origins" id="pill-origins">Origins &amp; Patriarchs</button>
+        <button class="era-pill" data-era-focus="exodus" id="pill-exodus">Exodus &amp; Torah</button>
+        <button class="era-pill" data-era-focus="judges" id="pill-judges">Conquest &amp; Judges</button>
+        <button class="era-pill" data-era-focus="united" id="pill-united">United Kingdom</button>
+        <button class="era-pill" data-era-focus="divided" id="pill-divided">Divided Kingdom</button>
+        <button class="era-pill" data-era-focus="exile" id="pill-exile">Exile &amp; Return</button>
+        <button class="era-pill" data-era-focus="silent" id="pill-silent">400 Silent Years &amp; Christ</button>
+        <button class="btn-focus-max hidden" id="toggleMaximizeEra" title="Maximize only the selected era to study">🔍 Maximize Era</button>
+      </div>
+      <div class="chart-controls">
+        <button class="btn-tour" id="startTourBtn" title="Take a 7-step guided story tour through the Old Testament">▶ Story Tour</button>
+        <label class="toggle-chip" title="Highlight the Messianic Seed Line from Gen 3:15 to Christ">
+          <input type="checkbox" id="toggleSeedLine" />
+          <span id="lblSeedLine">✨ Trace Seed Line</span>
+        </label>
+        <label class="toggle-chip" title="Highlight Old Testament Types &amp; Symbols of Jesus Christ">
+          <input type="checkbox" id="toggleTypesChrist" />
+          <span id="lblTypesChrist">✝ Types of Christ</span>
+        </label>
+        <label class="toggle-chip" title="Show the 7 Deuterocanonical books of the Coptic Orthodox Septuagint">
+          <input type="checkbox" id="toggleDeutero" checked />
+          <span id="lblDeutero">+7 Deuterocanonical</span>
+        </label>
+        <div class="zoom-group">
+          <button id="zoomOut" title="Zoom out">−</button>
+          <span id="zoomLevel">100%</span>
+          <button id="zoomIn" title="Zoom in">+</button>
+          <button id="zoomFit" title="Fit chart height to screen">Fit</button>
+          <button id="zoomReset" title="Reset zoom">Reset</button>
+        </div>
+        <button class="btn-outline" id="toggleFullscreenChart" title="Hide top banners for full-screen chart view">▲ Hide Bars</button>
+      </div>
+    </div>
+
+    <!-- SLIM TOP-LEFT FLOATING CONTROLS WHEN BARS ARE COLLAPSED -->
+    <div id="floatingShowBars" class="floating-controls hidden">
+      <button id="btnRestoreBars" class="floating-show-bars" title="Show header and controls" aria-label="Show controls">▾</button>
+      <div class="floating-zoom-pill" aria-label="Chart zoom">
+        <button id="floatZoomOut" title="Zoom out">−</button>
+        <button id="floatZoomFit" title="Fit to screen">Fit</button>
+        <button id="floatZoomIn" title="Zoom in">+</button>
+      </div>
+    </div>
+
+    <div class="chart-hint" id="chartHintBar">
+      <span>💡 <strong>Click any book, event, judge, king, prophet, or border</strong> to open full course details + maps + audio. <strong>Hover any author (✍)</strong> to highlight all books they wrote! Click an Era pill above to highlight or maximize it.</span>
+    </div>
+
+    <div class="chart-viewport" id="chartViewport">
+      <div class="master-board" id="masterBoard">
+        <!-- Rendered dynamically by app.js -->
+      </div>
+    </div>
+
+    <!-- INTERACTIVE GUIDED STORY TOUR CARD -->
+    <div id="tourCard" class="tour-card hidden" role="dialog" aria-label="Guided Old Testament Tour">
+      <div class="tour-top">
+        <span class="tour-step-badge" id="tourStepBadge">Step 1 of 7</span>
+        <strong id="tourStepTitle">Origins &amp; Patriarchs</strong>
+        <button class="tour-close-btn" id="tourCloseBtn" title="Exit Tour">✕</button>
+      </div>
+      <p class="tour-text" id="tourStepText"></p>
+      <div class="tour-nav">
+        <button class="btn-outline" id="tourPrevBtn">← Prev</button>
+        <button class="btn-primary" id="tourNextBtn">Next →</button>
+      </div>
+    </div>
+  </main>
+
+  <!-- VIEW 2: FOUNDATIONS & COVENANTS (OT 1 & OT 2) -->
+  <section id="view-foundations" class="view">
+    <div class="page-container" id="foundationsContainer"></div>
+  </section>
+
+  <!-- VIEW 2B: WORLD EMPIRES SUCCESSION (Assyria -> Babylon -> Persia -> Greece -> Rome) -->
+  <section id="view-empires" class="view">
+    <div class="page-container" id="empiresContainer"></div>
+  </section>
+
+  <!-- VIEW 3: KINGS, JUDGES & PROPHETS DIRECTORY -->
+  <section id="view-directory" class="view">
+    <div class="page-container" id="directoryContainer"></div>
+  </section>
+
+  <!-- VIEW 4: MAPS & VISUAL INFOGRAPHICS GALLERY -->
+  <section id="view-gallery" class="view">
+    <div class="page-container" id="galleryContainer"></div>
+  </section>
+
+  <!-- VIEW 5: AUDIO & VIDEO COURSE LESSONS -->
+  <section id="view-media" class="view">
+    <div class="page-container" id="mediaContainer"></div>
+  </section>
+
+  <!-- VIEW 6: STUDY ASSIGNMENTS & INTERACTIVE QUIZ -->
+  <section id="view-study" class="view">
+    <div class="page-container" id="studyContainer"></div>
+  </section>
+
+  <!-- VIEW 7: DAILY COPTIC ORTHODOX KATAMAROS (Powered by api.katameros.app) -->
+  <section id="view-katamaros" class="view">
+    <div class="page-container" id="katamarosContainer"></div>
+  </section>
+
+  <!-- SLIDE-OVER DETAIL DRAWER -->
+  <div id="drawerBackdrop" class="drawer-backdrop hidden"></div>
+  <aside id="detailDrawer" class="detail-drawer hidden" aria-label="Item Details">
+    <div class="drawer-header">
+      <div>
+        <div class="drawer-badges" id="drawerBadges"></div>
+        <h2 id="drawerTitle">Title</h2>
+        <p class="drawer-subtitle" id="drawerSubtitle"></p>
+      </div>
+      <button class="drawer-close" id="drawerClose" aria-label="Close details">✕</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <!-- LIGHTBOX MODAL FOR MAPS & INFOGRAPHICS -->
+  <div id="lightbox" class="lightbox hidden">
+    <button class="lightbox-close" id="lightboxClose" aria-label="Close image">✕</button>
+    <div class="lightbox-content">
+      <img id="lightboxImg" src="" alt="" />
+      <div class="lightbox-caption">
+        <h3 id="lightboxTitle"></h3>
+        <p id="lightboxDesc"></p>
+      </div>
+    </div>
+  </div>
+
+  <!-- PERSISTENT FLOATING MINI AUDIO PLAYER -->
+  <div id="miniAudioBar" class="mini-audio-bar hidden">
+    <div class="mini-audio-header">
+      <div class="mini-audio-info">
+        <span class="mini-audio-badge">🎧 Audio</span>
+        <strong id="miniAudioTitle">Now Playing</strong>
+      </div>
+      <div class="mini-audio-actions">
+        <a id="miniDriveLink" class="mini-audio-link hidden" href="#" target="_blank" rel="noopener" title="Open in Google Drive">↗</a>
+        <button class="mini-audio-btn" id="miniAudioCollapse" title="Minimize / Expand">−</button>
+        <button class="mini-audio-btn" id="miniAudioClose" title="Close player">✕</button>
+      </div>
+    </div>
+    <div class="mini-audio-body" id="miniAudioBody">
+      <div class="mini-native-wrap" id="miniNativeWrap">
+        <audio id="miniAudioPlayer" controls></audio>
+        <div class="mini-speed-row" id="miniSpeedRow">
+          <button class="speed-pill" data-skip="-15" title="Back 15s">↺ 15s</button>
+          <button class="speed-pill" data-skip="15" title="Forward 15s">15s ↻</button>
+          <span class="speed-label">Speed:</span>
+          <button class="speed-pill active" data-rate="1">1× </button>
+          <button class="speed-pill" data-rate="1.25">1.25×</button>
+          <button class="speed-pill" data-rate="1.5">1.5×</button>
+          <button class="speed-pill" data-rate="1.75">1.75×</button>
+          <button class="speed-pill" data-rate="2">2×</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="app/data.js"></script>
+  <script src="app/i18n.js"></script>
+  <script src="app/i18n_details.js"></script>
+  <script src="app/app.js"></script>
+  <script>
+    if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+      window.addEventListener("load", () => {
+        navigator.serviceWorker.register("./sw.js").catch(() => {});
+      });
+    }
+  </script>
+</body>
+</html>
