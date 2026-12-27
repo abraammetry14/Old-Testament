@@ -1,0 +1,25 @@
+{
+  "name": "Old Testament Master Survey",
+  "short_name": "OT Master",
+  "description": "Interactive Coptic Orthodox Old Testament Timeline, Covenants, Kings, Prophets, Maps, Commentaries & Course Explorer (EN / عربي).",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#fbf7ee",
+  "theme_color": "#162d4c",
+  "icons": [
+    {
+      "src": "app/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "app/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any maskable"
+    }
+  ]
+}
